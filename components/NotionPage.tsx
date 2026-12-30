@@ -454,8 +454,7 @@ export function NotionPage({
         bodyClassName={cs(
           styles.notion,
           pageId === site.rootNotionPageId && 'index-page',
-          isAbout && 'about-cv',
-          isBlogPost && !isAbout && 'blog-post'
+          isAbout && 'about-cv'
         )}
         darkMode={isDarkMode}
         components={components}
