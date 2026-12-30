@@ -10,6 +10,8 @@ import 'styles/global.css'
 // import 'prismjs/themes/prism-okaidia.css'
 // global style overrides for notion
 import 'styles/notion.css'
+// CV layout for the About pages
+import 'styles/about-cv.css'
 // global style overrides for prism theme (optional)
 import 'styles/prism-theme.css'
 
