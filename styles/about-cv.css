@@ -1,0 +1,117 @@
+/**
+ * CV layout for the About pages only (/ko/about, /en/about).
+ *
+ * The content itself lives in Notion; this file only turns it into a compact,
+ * single-column CV. NotionPage adds the `about-cv` class to these pages.
+ */
+
+.about-cv {
+  --notion-max-width: 800px;
+}
+
+.about-cv.notion-page {
+  padding-top: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* empty blog properties (date, project, part, ...) */
+.about-cv .notion-collection-page-properties {
+  display: none;
+}
+
+/* name and contact line */
+.about-cv .notion-title {
+  margin: 0;
+  padding: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.about-cv .notion-page-content-inner > .notion-text:first-child {
+  padding: 4px 0 0;
+  text-align: center;
+}
+
+.about-cv .notion-text {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.about-cv .notion-link {
+  border-bottom-width: 1px;
+}
+
+/* section heading with a rule right below it */
+.about-cv .notion-h1 {
+  margin: 22px 0 0;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.about-cv .notion-hr {
+  margin: 3px 0 8px;
+  border-top-color: var(--fg-color-3);
+}
+
+/* entry: title on the left, dates and place on the right */
+.about-cv .notion-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 6px;
+  overflow: visible;
+}
+
+.about-cv .notion-row > .notion-spacer {
+  display: none;
+}
+
+.about-cv .notion-row > .notion-column {
+  width: auto !important;
+  min-width: 0;
+  padding: 0;
+}
+
+.about-cv .notion-row > .notion-column:nth-child(3):nth-last-child(-n + 2) {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.about-cv .notion-list {
+  margin: 0;
+  padding-inline-start: 1.5em;
+  font-size: inherit;
+}
+
+.about-cv .notion-list li {
+  padding: 2px 0;
+}
+
+@media only screen and (max-width: 640px) {
+  .about-cv.notion-page {
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 14px;
+  }
+
+  .about-cv .notion-row {
+    gap: 12px;
+  }
+
+  .about-cv .notion-row > .notion-column:nth-child(3):nth-last-child(-n + 2) {
+    max-width: 42%;
+  }
+
+  /* coursework: two columns instead of four */
+  .about-cv .notion-row:has(> .notion-column:nth-child(5)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+}

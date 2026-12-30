@@ -25,6 +25,29 @@
   --notion-max-width: 900px;
 }
 
+/* blog posts: 110% of the default size (16px text, 720px column) on desktop */
+@media only screen and (min-width: 721px) {
+  .blog-post {
+    --notion-max-width: 792px;
+    font-size: 17.6px;
+  }
+
+  /* these are fixed at 14px in react-notion-x, so scale them explicitly */
+  .blog-post .notion-simple-table,
+  .blog-post .notion-collection-page-properties .notion-property,
+  .blog-post .notion-collection-page-properties .notion-property-select-item,
+  .blog-post
+    .notion-collection-page-properties
+    .notion-property-multi_select-item {
+    font-size: 15.4px;
+  }
+
+  /* keep the table of contents at its original size */
+  .blog-post .notion-aside {
+    font-size: 16px;
+  }
+}
+
 .site-search-bridge .notion-search-button {
   display: none !important;
 }

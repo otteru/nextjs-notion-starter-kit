@@ -29,7 +29,11 @@ import * as config from '@/lib/config'
 import { mapImageUrl } from '@/lib/map-image-url'
 import { getCanonicalPageUrl, mapPageUrl } from '@/lib/map-page-url'
 import { searchNotion } from '@/lib/search-notion'
-import { getPageBlock, hideInternalPageProperties } from '@/lib/site-language'
+import {
+  getPageBlock,
+  hideInternalPageProperties,
+  isAboutPage
+} from '@/lib/site-language'
 import { useDarkMode } from '@/lib/use-dark-mode'
 import { useSiteLanguage } from '@/lib/use-site-language'
 import { useSiteSection } from '@/lib/use-site-section'
@@ -373,7 +377,8 @@ export function NotionPage({
     [siteLanguage]
   )
 
-  const showTableOfContents = !!isBlogPost
+  const isAbout = isAboutPage(pageId)
+  const showTableOfContents = !!isBlogPost && !isAbout
   const minTableOfContentsItems = 3
 
   const pageAside = React.useMemo(
@@ -448,7 +453,9 @@ export function NotionPage({
       <NotionRenderer
         bodyClassName={cs(
           styles.notion,
-          pageId === site.rootNotionPageId && 'index-page'
+          pageId === site.rootNotionPageId && 'index-page',
+          isAbout && 'about-cv',
+          isBlogPost && !isAbout && 'blog-post'
         )}
         darkMode={isDarkMode}
         components={components}
