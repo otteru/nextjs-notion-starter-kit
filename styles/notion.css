@@ -101,7 +101,13 @@
 
 .notion-collection-card {
   border-radius: 16px;
-  box-shadow: none;
+  background: var(--velog-bg-element1);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.04);
+}
+
+.notion-collection-card:hover {
+  background: var(--velog-bg-element1);
+  box-shadow: 0 12px 20px 0 rgba(0, 0, 0, 0.08);
 }
 
 .notion-collection-card-cover img {
@@ -114,7 +120,6 @@
 
 .notion-collection-card-cover {
   border-radius: 16px;
-  box-shadow: 2px 2px 8px 4px rgba(15, 15, 15, 0.1);
 }
 
 .notion-collection-card-cover {
@@ -146,7 +151,9 @@
   line-height: 1.5;
   font-style: italic;
   font-size: 1.2em;
-  border-left: 4px solid #67bdfc;
+  border-left: 4px solid var(--velog-primary2);
+  color: var(--velog-text1);
+  background: var(--velog-bg-element2);
 }
 
 .notion-h1,
@@ -161,6 +168,30 @@
 
 .notion-hr {
   margin: 2em 0;
+  border-bottom-color: var(--velog-border3);
+}
+
+.notion-simple-table,
+.notion-simple-table td {
+  border-color: var(--velog-border2);
+}
+
+.notion-simple-table tr:nth-child(odd) {
+  background: var(--velog-bg-page1);
+}
+
+.notion-simple-table tr:nth-child(even) {
+  background: var(--velog-bg-element2);
+}
+
+/* velog의 4px 머리글 밑줄. 행 높이가 바뀌지 않도록 안쪽 그림자로 그린다 */
+.notion-simple-table-header-row td {
+  background: none;
+  box-shadow: inset 0 -3px 0 var(--velog-border2);
+}
+
+.dark-mode .notion-bookmark {
+  border-color: var(--velog-border3);
 }
 
 @media only screen and (max-width: 920px) {
@@ -237,17 +268,13 @@
   padding: 2em;
 }
 
-.notion-code {
-  background: rgba(249, 250, 251, 1);
-  border: 1px solid rgba(229, 231, 235, 1);
-  border-radius: 0.375rem;
-}
-
 .notion-link {
   position: relative;
   transition: unset;
   opacity: 1;
   border-bottom-width: 0.1rem;
+  border-bottom-color: transparent;
+  color: var(--velog-primary1);
   background: transparent;
   background-origin: border-box;
   background-repeat: no-repeat;
@@ -259,7 +286,10 @@
 .notion-link:hover {
   border-bottom-color: transparent;
 
-  background-image: linear-gradient(90.68deg, #b439df 0.26%, #e5337e 102.37%);
+  background-image: linear-gradient(
+    var(--velog-primary1),
+    var(--velog-primary1)
+  );
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 0.1rem;
@@ -380,26 +410,12 @@
 }
 
 .notion-header {
-  background: hsla(0, 0%, 100%, 0.8);
-  backdrop-filter: saturate(180%) blur(16px);
+  background: var(--velog-bg-element1);
 }
 
-.dark-mode .notion-header {
-  background: transparent;
-  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
-  backdrop-filter: saturate(180%) blur(20px);
-}
-
-/* Workaround for Firefox not supporting backdrop-filter yet */
-@-moz-document url-prefix() {
-  .dark-mode .notion-header {
-    background: hsla(203, 8%, 20%, 0.8);
-  }
-}
-
-.notion-bookmark:hover {
-  border-image: linear-gradient(90.68deg, #b439df 0.26%, #e5337e 102.37%);
-  border-image-slice: 1;
+.notion-bookmark:hover,
+.dark-mode .notion-bookmark:hover {
+  border-color: var(--velog-primary1);
 }
 
 .notion-block-ab9a258d6cf444f3bb40dc2600feae91 .notion-column {
@@ -424,4 +440,35 @@
 
 .notion-equation.notion-equation-block {
   align-items: center;
+}
+
+/* 목차 */
+.notion-aside-table-of-contents .notion-table-of-contents-item {
+  color: color-mix(in srgb, var(--velog-text2) 45%, var(--velog-text3));
+}
+
+.notion-aside-table-of-contents .notion-table-of-contents-item:hover {
+  color: var(--velog-text1);
+}
+
+.notion-aside-table-of-contents .notion-table-of-contents-active-item {
+  color: var(--velog-toc-active) !important;
+  background: color-mix(in srgb, var(--velog-primary1) 8%, transparent);
+}
+
+/* react-notion-x가 라이트 모드 색으로 고정해 둔 부분 */
+.notion-search .resultsFooter {
+  box-shadow: var(--velog-border4) 0px -1px 0px;
+}
+
+.notion-search .resultsPane .result {
+  border-bottom-color: var(--velog-border4);
+}
+
+.notion-external-block-desc {
+  color: var(--velog-text3);
+}
+
+.notion-collection-view-type-icon {
+  fill: var(--velog-text1);
 }

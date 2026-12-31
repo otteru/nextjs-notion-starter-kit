@@ -41,13 +41,13 @@ export function PageHead({
       <meta
         name='theme-color'
         media='(prefers-color-scheme: light)'
-        content='#fefffe'
+        content='#ffffff'
         key='theme-color-light'
       />
       <meta
         name='theme-color'
         media='(prefers-color-scheme: dark)'
-        content='#2d3439'
+        content='#121212'
         key='theme-color-dark'
       />
 
