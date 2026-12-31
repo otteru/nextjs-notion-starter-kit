@@ -1,0 +1,111 @@
+/**
+ * velog 색상 토큰
+ *
+ * 값 출처: https://github.com/velog-io/velog (apps/web/src/styles/global.css),
+ * velog.io에 배포된 CSS와 대조함 (2026-12-31)
+ * 라이트/다크 색은 이 파일에서만 정의하고, 다른 스타일은 변수로 참조한다.
+ */
+
+:root {
+  --velog-bg-page1: #f8f9fa;
+  --velog-bg-page2: #ffffff;
+  --velog-bg-element1: #ffffff;
+  --velog-bg-element2: #f8f9fa;
+  --velog-bg-element3: #e9ecef;
+  --velog-bg-inline-code: #e9ecef;
+
+  --velog-text1: #212529;
+  --velog-text2: #495057;
+  --velog-text3: #868e96;
+
+  --velog-border1: #343a40;
+  --velog-border2: #adb5bd;
+  --velog-border3: #dee2e6;
+  --velog-border4: #f1f3f5;
+
+  --velog-primary1: #12b886;
+  --velog-primary2: #20c997;
+  --velog-destructive1: #ff6b6b;
+  --velog-button-text: #ffffff;
+  --velog-toc-active: color-mix(in srgb, #12b886 62%, black);
+
+  --velog-prism-bg: #fbfcfd;
+  --velog-prism-text: #24292e;
+  --velog-prism-selection: rgba(0, 0, 0, 0.15);
+  --velog-prism-1: #969896;
+  --velog-prism-2: #24292e;
+  --velog-prism-3: #a626a4;
+  --velog-prism-4: #63a35c;
+  --velog-prism-5: #0184bc;
+  --velog-prism-6: #50a14f;
+  --velog-prism-7: #a626a4;
+  --velog-prism-8: #005cc5;
+  --velog-prism-9: #a626a4;
+}
+
+.dark-mode {
+  --velog-bg-page1: #121212;
+  --velog-bg-page2: #121212;
+  --velog-bg-element1: #1e1e1e;
+  --velog-bg-element2: #1e1e1e;
+  --velog-bg-element3: #252525;
+  --velog-bg-inline-code: #363636;
+
+  --velog-text1: #ececec;
+  --velog-text2: #d9d9d9;
+  --velog-text3: #acacac;
+
+  --velog-border1: #e0e0e0;
+  --velog-border2: #a0a0a0;
+  --velog-border3: #4d4d4d;
+  --velog-border4: #2a2a2a;
+
+  --velog-primary1: #96f2d7;
+  --velog-primary2: #63e6be;
+  --velog-destructive1: #ffc9c9;
+  --velog-button-text: #121212;
+  --velog-toc-active: #96f2d7;
+
+  --velog-prism-bg: #1e1e1e;
+  --velog-prism-text: #e0e6f1;
+  --velog-prism-selection: #383e49;
+  --velog-prism-1: #7c858d;
+  --velog-prism-2: #abb2bf;
+  --velog-prism-3: #e06c75;
+  --velog-prism-4: #d19a66;
+  --velog-prism-5: #98c379;
+  --velog-prism-6: #56b6c2;
+  --velog-prism-7: #c678dd;
+  --velog-prism-8: #61afef;
+  --velog-prism-9: #c678dd;
+}
+
+/*
+ * react-notion-x 변수 연결
+ * .dark-mode는 body에 붙으므로, 두 선택자 모두에서 다시 계산되어야 한다.
+ */
+:root,
+.dark-mode {
+  --fg-color: var(--velog-text1);
+  --fg-color-0: var(--velog-border4);
+  --fg-color-1: var(--velog-border3);
+  --fg-color-2: var(--velog-text3);
+  --fg-color-3: var(--velog-text3);
+  --fg-color-4: var(--velog-text1);
+  --fg-color-5: var(--velog-bg-element2);
+  --fg-color-6: var(--velog-text2);
+  --fg-color-7: var(--velog-text3);
+  --fg-color-icon: var(--velog-text1);
+
+  --bg-color: var(--velog-bg-page2);
+  --bg-color-0: var(--velog-bg-element3);
+  --bg-color-1: var(--velog-bg-element2);
+  --bg-color-2: var(--velog-bg-element3);
+
+  --select-color-0: var(--velog-primary1);
+}
+
+/* velog처럼 목록 페이지만 회색 배경 위에 카드를 올린다 */
+body:has(.index-page) {
+  --bg-color: var(--velog-bg-page1);
+}

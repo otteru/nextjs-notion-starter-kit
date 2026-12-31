@@ -6,6 +6,8 @@ import 'prismjs/themes/prism-coy.css'
 import 'react-notion-x/src/styles.css'
 // global styles shared across the entire site
 import 'styles/global.css'
+// velog color tokens for light and dark mode
+import 'styles/velog-theme.css'
 // this might be better for dark mode
 // import 'prismjs/themes/prism-okaidia.css'
 // global style overrides for notion
